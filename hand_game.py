@@ -5,8 +5,6 @@ from mediapipe.tasks.python import vision
 import pygame
 import random
 import sys
-
-# ── setup ──────────────────────────────────────────────────
 pygame.init()
 W, H = 640, 480
 screen = pygame.display.set_mode((W, H))
@@ -16,7 +14,6 @@ font = pygame.font.SysFont("Arial", 28)
 
 cap = cv2.VideoCapture(0)
 
-# new mediapipe API
 BaseOptions = mp.tasks.BaseOptions
 HandLandmarker = mp.tasks.vision.HandLandmarker
 HandLandmarkerOptions = mp.tasks.vision.HandLandmarkerOptions
@@ -29,7 +26,6 @@ options = HandLandmarkerOptions(
 )
 detector = HandLandmarker.create_from_options(options)
 
-# ── game state ─────────────────────────────────────────────
 paddle_x = W // 2
 PADDLE_W, PADDLE_H = 100, 15
 BLOCK_W, BLOCK_H = 50, 30
@@ -43,7 +39,6 @@ def spawn_block():
     speed = random.randint(4, 8)
     return {"x": x, "y": -BLOCK_H, "speed": speed}
 
-# ── main loop ──────────────────────────────────────────────
 while True:
     clock.tick(30)
 
